@@ -18,8 +18,8 @@ To export the private key, run and print:
 gpg --export-secret-keys $(cat .gpg-id) | base64 | split -d -b 1000 - part-
 for part in part-??; do qrtool encode -l q -o "${part}.png" < "${part}"; done
 # part-01.png, part-02.png, and so on.
-for part in part-??.png; do echo "<p><img src=\"${part}\" width=\"450\"><br>${part}</p>"; done > print.html
-# print.html
+for part in part-??.png; do echo "<p><img src=\"${part}\" width=\"450\"><br>${part}</p>"; done > parts.html
+# parts.html
 ```
 
 To import the private key, scan and run:
