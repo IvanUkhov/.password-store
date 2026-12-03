@@ -16,6 +16,7 @@ To export the private key, run and print:
 
 ```shell
 gpg --export-secret-keys $(cat .gpg-id) | base64 | split -d -b 1000 - part-
+# part-00, part-01, part-02, ...
 for part in part-??; do
   qrtool encode -l q -o "${part}.png" < "${part}"
 done
