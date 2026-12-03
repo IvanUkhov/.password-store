@@ -7,24 +7,28 @@ responsibly.
 
 Install the requirements and clone the repository:
 
-```bash
-brew install gnupg paperkey pass
+```shell
+brew install gnupg pass qrtool
 git clone https://github.com/IvanUkhov/.password-store.git ~/.password-store
 ```
 
-In order to import the private key, obtain `private.txt` and run:
+To export the private key, run and print:
 
-```bash
-gpg --import public.txt
-gpg --export $(cat .gpg-id) > public.key
-paperkey --pubring public.key --secrets private.txt > private.key
-gpg --import private.key
+```shell
+gpg --export-secret-keys $(cat .gpg-id) | base64 | split -d -b 1000 - part-
+for part in part-??; do qrtool encode -l q -o "${part}.png" < "${part}"; done
+# part-01.png, part-02.png, and so on.
+for part in part-??.png; do echo "<p><img src=\"${part}\" width=\"450\"><br>${part}</p>"; done > print.html
+# print.html
 ```
 
-In order to export the private key, run:
+To import the private key, scan and run:
 
-```bash
-gpg --export-secret-key $(cat .gpg-id) | paperkey > private.txt
+```shell
+# part-01.png, part-02.png, and so on.
+for part in part-??.png; do qrtool decode "${part}" > "${part%.png}"; done
+# part-01, part-02, and so on.
+cat part-?? | base64 -d | gpg --import
 ```
 
 [pass]: https://www.passwordstore.org/
