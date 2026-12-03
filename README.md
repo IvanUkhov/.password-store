@@ -17,7 +17,7 @@ To export the private key, run and print:
 ```shell
 gpg --export-secret-keys $(cat .gpg-id) | base64 | split -d -b 1000 - part-
 for part in part-??; do qrtool encode -l q -o "${part}.png" < "${part}"; done
-# part-00.png, part-01.png, part-02.png, and so on.
+# part-00.png, part-01.png, part-02.png, ...
 for part in part-??.png; do echo "<p><img src=\"${part}\" width=\"450\"><br>${part}</p>"; done > parts.html
 # parts.html
 ```
@@ -25,9 +25,9 @@ for part in part-??.png; do echo "<p><img src=\"${part}\" width=\"450\"><br>${pa
 To import the private key, scan and run:
 
 ```shell
-# part-00.jpg, part-01.jpg, part-02.jpg, and so on.
+# part-00.jpg, part-01.jpg, part-02.jpg, ...
 for part in part-??.jpg; do qrtool decode "${part}" > "${part%.jpg}"; done
-# part-00, part-01, part-02, and so on.
+# part-00, part-01, part-02, ...
 cat part-?? | base64 -d | gpg --import
 ```
 
